@@ -8,7 +8,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-st.set_page_config(page_title="ราคาข้าวเปลือกเจ้าหอมมะลิ", layout="wide")
+st.set_page_config(page_title="ราคาข้าวเปลือกข้าวหอมมะลิ", layout="wide")
 
 # 1. โหลดข้อมูล
 @st.cache_data
