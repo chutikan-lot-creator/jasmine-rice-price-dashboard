@@ -8,7 +8,11 @@ from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-st.set_page_config(page_title="ราคาข้าวเปลือกข้าวหอมมะลิ", layout="wide")
+# ตั้งค่าฟอนต์ภาษาไทยสำหรับ Matplotlib (ทำงานคู่กับ packages.txt ที่มี fonts-thai-tlwg)
+plt.rcParams["font.family"] = "Loma"
+plt.rcParams["axes.unicode_minus"] = False
+
+st.set_page_config(page_title="ราคาข้าวเปลือกเจ้าหอมมะลิ", layout="wide")
 
 # 1. โหลดข้อมูล
 @st.cache_data
@@ -25,7 +29,7 @@ def load_data():
 df = load_data()
 
 # หัวข้อหลัก
-st.title("ราคาข้าวเปลือกข้าวหอมมะลิ ความชื้น 15%")
+st.title("ราคาข้าวเปลือกเจ้าหอมมะลิ ความชื้น 15%")
 st.caption("ข้อมูลราคาขายส่งรายเดือน พร้อมการวิเคราะห์และการพยากรณ์ด้วย Machine Learning")
 
 # 2. ตัวเลือกปี (Dropdown)
@@ -46,8 +50,8 @@ fig1, ax1 = plt.subplots(figsize=(10, 3.8))
 fig1.patch.set_facecolor("#0E1117")
 ax1.set_facecolor("#0E1117")
 ax1.plot(filtered_df["date"], filtered_df["Price"], marker="o", markersize=3, color="#6EC1E4", linewidth=1.8)
-ax1.set_ylabel("Price (THB/kg)", color="white")
-ax1.set_xlabel("Month", color="white")
+ax1.set_ylabel("ราคา (บาท/กก.)", color="white")
+ax1.set_xlabel("เดือน", color="white")
 ax1.tick_params(colors="white")
 ax1.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 for spine in ["top", "right"]:
@@ -68,8 +72,8 @@ ax2.set_facecolor("#0E1117")
 colors = ["#2ECC71" if v >= 0 else "#E74C3C" for v in df_pct["pct_change"]]
 ax2.bar(df_pct["date"], df_pct["pct_change"], width=20, color=colors)
 ax2.axhline(0, color="#888888", linewidth=0.8)
-ax2.set_ylabel("Change (%)", color="white")
-ax2.set_xlabel("Month", color="white")
+ax2.set_ylabel("การเปลี่ยนแปลง (%)", color="white")
+ax2.set_xlabel("เดือน", color="white")
 ax2.tick_params(colors="white")
 ax2.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 for spine in ["top", "right"]:
@@ -81,7 +85,6 @@ st.pyplot(fig2)
 # 6. ส่วนเปรียบเทียบราคาจริงและค่าพยากรณ์ (Actual vs Models)
 st.subheader("ราคาจริงและค่าพยากรณ์ (ทดสอบย้อนหลัง)")
 
-# สร้าง Feature Lag เพื่อใช้เทรน/เปรียบเทียบ 4 โมเดลแบบเดียวกับของเพื่อน
 ml_df = df[["date", "Price"]].copy()
 ml_df["lag_1"] = ml_df["Price"].shift(1)
 ml_df["lag_2"] = ml_df["Price"].shift(2)
@@ -125,13 +128,13 @@ for name, m in models.items():
 fig3, ax3 = plt.subplots(figsize=(10, 4))
 fig3.patch.set_facecolor("#0E1117")
 ax3.set_facecolor("#0E1117")
-ax3.plot(test["date"], y_test, marker="o", label="Actual", color="#FFFFFF", linewidth=2)
+ax3.plot(test["date"], y_test, marker="o", label="ราคาจริง (Actual)", color="#FFFFFF", linewidth=2)
 palette = {"Last price": "#2ECC71", "Linear Regression": "#F39C12", "Random Forest": "#6EC1E4", "Gradient Boosting": "#E74C3C"}
 for name, pred in predictions.items():
     ax3.plot(test["date"], pred, marker=".", linestyle="--", label=name, color=palette[name], linewidth=1.4)
 
-ax3.set_ylabel("Price (THB/kg)", color="white")
-ax3.set_xlabel("Month", color="white")
+ax3.set_ylabel("ราคา (บาท/กก.)", color="white")
+ax3.set_xlabel("เดือน", color="white")
 ax3.tick_params(colors="white")
 ax3.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 ax3.legend(facecolor="#1E1E1E", edgecolor="#444444", labelcolor="white", ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
