@@ -46,8 +46,8 @@ fig1, ax1 = plt.subplots(figsize=(10, 3.8))
 fig1.patch.set_facecolor("#0E1117")
 ax1.set_facecolor("#0E1117")
 ax1.plot(filtered_df["date"], filtered_df["Price"], marker="o", markersize=3, color="#6EC1E4", linewidth=1.8)
-ax1.set_ylabel("ราคา (บาท/กก.)", color="white")
-ax1.set_xlabel("เดือน", color="white")
+ax1.set_ylabel("Price (THB/kg)", color="white")
+ax1.set_xlabel("Month", color="white")
 ax1.tick_params(colors="white")
 ax1.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 for spine in ["top", "right"]:
@@ -68,8 +68,8 @@ ax2.set_facecolor("#0E1117")
 colors = ["#2ECC71" if v >= 0 else "#E74C3C" for v in df_pct["pct_change"]]
 ax2.bar(df_pct["date"], df_pct["pct_change"], width=20, color=colors)
 ax2.axhline(0, color="#888888", linewidth=0.8)
-ax2.set_ylabel("การเปลี่ยนแปลง (%)", color="white")
-ax2.set_xlabel("เดือน", color="white")
+ax2.set_ylabel("Change (%)", color="white")
+ax2.set_xlabel("Month", color="white")
 ax2.tick_params(colors="white")
 ax2.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 for spine in ["top", "right"]:
@@ -124,8 +124,8 @@ for name, m in models.items():
 # วาดกราฟเปรียบเทียบ
 fig3, ax3 = plt.subplots(figsize=(10, 4))
 fig3.patch.set_facecolor("#0E1117")
-ax3.set_facecolor("#0E1117")
-ax3.plot(test["date"], y_test, marker="o", label="Actual", color="#FFFFFF", linewidth=2)
+ax3.set_ylabel("Price (THB/kg)", color="white")
+ax3.set_xlabel("Month", color="white")
 palette = {"Last price": "#2ECC71", "Linear Regression": "#F39C12", "Random Forest": "#6EC1E4", "Gradient Boosting": "#E74C3C"}
 for name, pred in predictions.items():
     ax3.plot(test["date"], pred, marker=".", linestyle="--", label=name, color=palette[name], linewidth=1.4)
