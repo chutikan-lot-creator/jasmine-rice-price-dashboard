@@ -101,12 +101,12 @@ X_train, y_train = train[features], train["Price"]
 X_test, y_test = test[features], test["Price"]
 
 models = {
-    "Linear Regression": LinearRegression(),
-    "Random Forest": RandomForestRegressor(n_estimators=100, random_state=42),
-    "Gradient Boosting": GradientBoostingRegressor(random_state=42),
+    "การถดถอยเชิงเส้น": LinearRegression(),
+    "แรนดอมฟอเรสต์": RandomForestRegressor(n_estimators=100, random_state=42),
+    "เกรเดียนต์บูสติง": GradientBoostingRegressor(random_state=42),
 }
 
-predictions = {"Last price": test["lag_1"].values}
+predictions = {"ราคาล่าสุด": test["lag_1"].values}
 metrics_rows = []
 
 def calc_metrics(name, y_true, y_pred):
@@ -116,7 +116,7 @@ def calc_metrics(name, y_true, y_pred):
     r2 = r2_score(y_true, y_pred)
     return {"Model": name, "MAE": round(mae, 4), "RMSE": round(rmse, 4), "MAPE (%)": round(mape, 4), "R2": round(r2, 4)}
 
-metrics_rows.append(calc_metrics("Last price", y_test, predictions["Last price"]))
+metrics_rows.append(calc_metrics("ราคาล่าสุด", y_test, predictions["ราคาล่าสุด"]))
 
 for name, m in models.items():
     m.fit(X_train, y_train)
@@ -128,8 +128,13 @@ for name, m in models.items():
 fig3, ax3 = plt.subplots(figsize=(10, 4))
 fig3.patch.set_facecolor("#0E1117")
 ax3.set_facecolor("#0E1117")
-ax3.plot(test["date"], y_test, marker="o", label="ราคาจริง (Actual)", color="#FFFFFF", linewidth=2)
-palette = {"Last price": "#2ECC71", "Linear Regression": "#F39C12", "Random Forest": "#6EC1E4", "Gradient Boosting": "#E74C3C"}
+ax3.plot(test["date"], y_test, marker="o", label="ราคาจริง", color="#FFFFFF", linewidth=2)
+palette = {
+    "ราคาล่าสุด": "#2ECC71",
+    "การถดถอยเชิงเส้น": "#F39C12",
+    "แรนดอมฟอเรสต์": "#6EC1E4",
+    "เกรเดียนต์บูสติง": "#E74C3C",
+}
 for name, pred in predictions.items():
     ax3.plot(test["date"], pred, marker=".", linestyle="--", label=name, color=palette[name], linewidth=1.4)
 
@@ -159,7 +164,7 @@ next_X = pd.DataFrame([{
     "month": next_month
 }])
 
-if best_model_name == "Last price":
+if best_model_name == "ราคาล่าสุด":
     next_pred = last_row["Price"]
 else:
     next_pred = models[best_model_name].predict(next_X)[0]
