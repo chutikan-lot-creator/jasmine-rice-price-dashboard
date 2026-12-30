@@ -124,14 +124,14 @@ for name, m in models.items():
 # วาดกราฟเปรียบเทียบ
 fig3, ax3 = plt.subplots(figsize=(10, 4))
 fig3.patch.set_facecolor("#0E1117")
-ax3.set_ylabel("Price (THB/kg)", color="white")
-ax3.set_xlabel("Month", color="white")
+ax3.set_facecolor("#0E1117")
+ax3.plot(test["date"], y_test, marker="o", label="Actual", color="#FFFFFF", linewidth=2)
 palette = {"Last price": "#2ECC71", "Linear Regression": "#F39C12", "Random Forest": "#6EC1E4", "Gradient Boosting": "#E74C3C"}
 for name, pred in predictions.items():
     ax3.plot(test["date"], pred, marker=".", linestyle="--", label=name, color=palette[name], linewidth=1.4)
 
-ax3.set_ylabel("ราคา (บาท/กก.)", color="white")
-ax3.set_xlabel("เดือน", color="white")
+ax3.set_ylabel("Price (THB/kg)", color="white")
+ax3.set_xlabel("Month", color="white")
 ax3.tick_params(colors="white")
 ax3.grid(axis="y", color="#333333", linestyle="--", linewidth=0.5)
 ax3.legend(facecolor="#1E1E1E", edgecolor="#444444", labelcolor="white", ncol=5, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
